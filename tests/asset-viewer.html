@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PYRUNE — Character Test</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 22px;
+
+    background: #080c1b;
+    color: #c5d1ea;
+
+    font-family: system-ui, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    font-size: 20px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #8292b8;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.test-container {
+
+    width: min(1120px, 100%);
+
+    margin: 0 auto 22px;
+    padding: 16px;
+
+    border: 1px solid #263458;
+    border-radius: 14px;
+
+    background: #0c1228;
+
+    box-shadow: 0 12px 40px #0005;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 15px;
+}
+
+.hint {
+    color: #7f90b5;
+    font-size: 11px;
+}
+
+.viewport {
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    border-radius: 9px;
+
+    background: #0a1023;
+
+    border: 1px solid #1d2949;
+}
+
+canvas {
+    display: block;
+}
+
+.controls {
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 8px;
+    margin-top: 12px;
+}
+
+button {
+
+    border: 1px solid #354b79;
+    border-radius: 8px;
+
+    background: #172446;
+    color: #d8e8ff;
+
+    padding: 7px 12px;
+
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+}
+
+.opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #aebedc;
+    font-size: 12px;
+}
+
+.opt select {
+    background: #172446;
+    color: #d8e8ff;
+    border: 1px solid #354b79;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font: inherit;
+}
+
+button:hover {
+    background: #22345f;
+}
+
+.status {
+    text-align: center;
+    color: #93a8d3;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>PYRUNE — معاينة الشخصيات</h1>
+
+<div class="subtitle">
+    اختبار حالات RUNE و ECHO
+</div>
+
+
+<!-- RUNE CONTAINER -->
+
+<section class="test-container">
+
+    <div class="section-head">
+
+        <h2>RUNE — جميع الحالات</h2>
+
+        <span class="hint">
+            اسحب أفقياً لرؤية بقية الحالات
+        </span>
+
+    </div>
+
+    <div class="viewport">
+
+        <canvas id="runeCanvas" height="270"></canvas>
+
+    </div>
+
+    <div class="controls">
+
+        <button id="runePause">
+            إيقاف / تشغيل
+        </button>
+
+        <button id="runeRestart">
+            إعادة الحركة
+        </button>
+
+        <label class="opt">مرحلة السيف
+            <select id="viewSword">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+            </select>
+        </label>
+
+        <label class="opt">Fusion
+            <select id="viewFusion">
+                <option value="0">0 (بدون)</option><option value="1">1</option><option value="2">2</option>
+                <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+            </select>
+        </label>
+
+        <label class="opt">
+            <input type="checkbox" id="viewBack"> السيف على الظهر وقت الراحة
+        </label>
+
+    </div>
+
+</section>
+
+
+<!-- ECHO CONTAINER -->
+
+<section class="test-container">
+
+    <div class="section-head">
+
+        <h2>ECHO — جميع الحالات</h2>
+
+    </div>
+
+    <div class="viewport">
+
+        <canvas id="echoCanvas" height="190"></canvas>
+
+    </div>
+
+    <div class="controls">
+
+        <button id="echoPause">
+            إيقاف / تشغيل
+        </button>
+
+        <button id="echoRestart">
+            إعادة الحركة
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- NULL CONTAINER -->
+<section class="test-container">
+    <div class="section-head">
+        <h2>NULL — معاينة الحركة والتأثير</h2>
+        <span class="hint">عرض مستقل دون تشغيل القتال أو إلحاق ضرر</span>
+    </div>
+    <div class="viewport">
+        <canvas id="nullCanvas" height="300"></canvas>
+    </div>
+    <div class="controls">
+        <button id="nullPause">إيقاف / تشغيل</button>
+        <button id="nullRestart">إعادة الحركة</button>
+
+        <label class="opt">المرحلة
+            <select id="nullStage">
+                <option value="full">full</option>
+                <option value="fragment">fragment</option>
+                <option value="observer">observer</option>
+            </select>
+        </label>
+
+        <label class="opt">الحالة
+            <select id="nullState">
+                <option value="idle">idle</option>
+                <option value="observe">observe</option>
+                <option value="attack">attack</option>
+                <option value="damage">damage</option>
+                <option value="disappear">disappear</option>
+            </select>
+        </label>
+    </div>
+</section>
+
+<!-- PLAYER TEST CONTAINER -->
+
+<section class="test-container">
+
+    <div class="section-head">
+
+        <h2>اختبار RUNE الفعلي</h2>
+
+    </div>
+
+    <div class="viewport">
+
+        <canvas id="playCanvas"
+                width="900"
+                height="320">
+        </canvas>
+
+    </div>
+
+    <div class="controls">
+
+        <button data-skill="doubleJump">
+            فتح Double Jump
+        </button>
+
+        <button data-skill="dash">
+            فتح Dash
+        </button>
+
+        <button data-skill="wallClimb">
+            فتح Wall Climb
+        </button>
+
+        <button id="damage">
+            تلقي ضرر
+        </button>
+
+        <button id="fusion">
+            تجربة Fusion
+        </button>
+
+        <button id="swordUp">
+            ترقية السيف
+        </button>
+
+        <button id="blockBtn">
+            صدّ (اضغط)
+        </button>
+
+        <button id="parryBtn">
+            باري
+        </button>
+
+    </div>
+
+    <div class="status" id="status">
+
+        A / D للحركة — Space للقفز —
+        J أو الفأرة للهجوم — Shift للاندفاع
+
+    </div>
+
+</section>
+
+
+<script type="module">
+
+import {
+    drawRune,
+    RUNE_STATES
+} from "../src/player/rune.js";
+
+import {
+    Echo,
+    ECHO_STATES
+} from "../src/player/echo.js";
+
+import {
+    Player
+} from "../src/player/player.js";
+
+import { drawNull } from "../src/combat/nullEncounter.js";
+
+
+const runeCanvas = document.getElementById("runeCanvas");
+const runeCtx = runeCanvas.getContext("2d");
+
+const echoCanvas = document.getElementById("echoCanvas");
+const echoCtx = echoCanvas.getContext("2d");
+
+const playCanvas = document.getElementById("playCanvas");
+const playCtx = playCanvas.getContext("2d");
+
+const nullCanvas = document.getElementById("nullCanvas");
+const nullCtx = nullCanvas.getContext("2d");
+
+
+const CELL_WIDTH = 112;
+
+runeCanvas.width = RUNE_STATES.length * CELL_WIDTH;
+echoCanvas.width = ECHO_STATES.length * CELL_WIDTH;
+nullCanvas.width = 900;
+
+
+const viewSword = document.getElementById("viewSword");
+const viewFusion = document.getElementById("viewFusion");
+const viewBack = document.getElementById("viewBack");
+const nullStageSel = document.getElementById("nullStage");
+const nullStateSel = document.getElementById("nullState");
+
+let runePaused = false;
+let echoPaused = false;
+let nullPaused = false;
+
+let runeTime = 0;
+let echoTime = 0;
+let nullTime = 0;
+
+let lastTime = 0;
+
+
+// Player instance
+const player = new Player({
+    x: 180,
+    y: 260,
+    groundY: 260
+});
+
+const held = {};
+
+let jumpQueued = false;
+let attackQueued = false;
+let dashQueued = false;
+
+
+// Gallery background
+function drawGalleryBackground(ctx, canvas, height) {
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        height
+    );
+
+    ctx.fillStyle = "#0a1023";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        height
+    );
+
+    ctx.strokeStyle = "rgba(107,137,190,.12)";
+
+    for (
+        let x = 0;
+        x < canvas.width;
+        x += CELL_WIDTH
+    ) {
+
+        ctx.beginPath();
+
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+
+        ctx.stroke();
+    }
+
+    ctx.strokeStyle = "#26375c";
+
+    ctx.beginPath();
+
+    ctx.moveTo(0, height - 30);
+    ctx.lineTo(canvas.width, height - 30);
+
+    ctx.stroke();
+}
+
+
+// RUNE gallery
+function drawRuneGallery() {
+
+    drawGalleryBackground(
+        runeCtx,
+        runeCanvas,
+        runeCanvas.height
+    );
+
+    RUNE_STATES.forEach((state, i) => {
+
+        const x = i * CELL_WIDTH + CELL_WIDTH / 2;
+
+        drawRune(runeCtx, {
+
+            x,
+            y: 210,
+
+            scale: 1.45,
+
+            state,
+            t: runeTime,
+
+            swordLevel: Number(viewSword.value),
+            fusionLevel: Number(viewFusion.value),
+            showSword: viewBack.checked ? true : "auto"
+        });
+
+        runeCtx.fillStyle = "#aebedc";
+        runeCtx.font = "11px system-ui";
+        runeCtx.textAlign = "center";
+
+        runeCtx.fillText(
+            state,
+            x,
+            250
+        );
+    });
+}
+
+
+// ECHO gallery
+function drawEchoGallery() {
+
+    drawGalleryBackground(
+        echoCtx,
+        echoCanvas,
+        echoCanvas.height
+    );
+
+    ECHO_STATES.forEach((state, i) => {
+
+        const x = i * CELL_WIDTH + CELL_WIDTH / 2;
+
+        const echo = new Echo({
+            x,
+            y: 85,
+            scale: 1.05
+        });
+
+        echo.play(state);
+
+        echo.draw(
+            echoCtx,
+            echoTime
+        );
+
+        echoCtx.fillStyle = "#aebedc";
+        echoCtx.font = "11px system-ui";
+        echoCtx.textAlign = "center";
+
+        echoCtx.fillText(
+            state,
+            x,
+            160
+        );
+    });
+}
+
+
+// NULL preview — uses the exact boss drawing function from the game.
+function drawNullPreview() {
+    nullCtx.clearRect(0, 0, nullCanvas.width, nullCanvas.height);
+    nullCtx.fillStyle = "#090b18";
+    nullCtx.fillRect(0, 0, nullCanvas.width, nullCanvas.height);
+
+    // Subtle corrupted atmosphere and floor guide.
+    const glow = nullCtx.createRadialGradient(450, 145, 10, 450, 145, 260);
+    glow.addColorStop(0, "rgba(139, 55, 180, .20)");
+    glow.addColorStop(1, "rgba(8, 11, 24, 0)");
+    nullCtx.fillStyle = glow;
+    nullCtx.fillRect(0, 0, nullCanvas.width, nullCanvas.height);
+    nullCtx.fillStyle = "#17172a";
+    nullCtx.fillRect(0, 270, nullCanvas.width, 30);
+    nullCtx.fillStyle = "#54345f";
+    nullCtx.fillRect(0, 270, nullCanvas.width, 2);
+
+    drawNull(nullCtx, {
+        x: 450,
+        y: 270,
+        t: nullTime,
+        facing: Math.sin(nullTime * .35) > 0 ? 1 : -1,
+        charge: .18 + (Math.sin(nullTime * 1.7) + 1) * .12,
+        alpha: 1,
+        stage: nullStageSel.value,
+        state: nullStateSel.value,
+        disappearP: (nullTime * 0.45) % 1,
+        lookX: Math.sin(nullTime * .8)
+    });
+
+    nullCtx.fillStyle = "#b8a6d8";
+    nullCtx.font = "11px system-ui";
+    nullCtx.textAlign = "center";
+    nullCtx.fillText("NULL", 450, 292);
+}
+
+
+// Interactive playground
+function drawPlayground() {
+
+    playCtx.clearRect(
+        0,
+        0,
+        playCanvas.width,
+        playCanvas.height
+    );
+
+    playCtx.fillStyle = "#0a1023";
+
+    playCtx.fillRect(
+        0,
+        0,
+        900,
+        320
+    );
+
+    playCtx.fillStyle = "#202d4d";
+
+    playCtx.fillRect(
+        0,
+        260,
+        900,
+        60
+    );
+
+    playCtx.fillStyle = "#526b9b";
+
+    playCtx.fillRect(
+        0,
+        260,
+        900,
+        2
+    );
+
+    player.draw(
+        playCtx,
+        performance.now() / 1000
+    );
+
+    // HUD
+    playCtx.fillStyle = "#d8e8ff";
+    playCtx.font = "12px system-ui";
+    playCtx.textAlign = "left";
+
+    playCtx.fillText(
+        "HP: " +
+        "♥".repeat(player.health) +
+        "♡".repeat(player.maxHealth - player.health),
+        16,
+        24
+    );
+
+    playCtx.fillText(
+        "Sword Lv. " + player.swordLevel +
+        " | Fusion Lv. " + player.fusionLevel,
+        16,
+        44
+    );
+
+    playCtx.fillText(
+        "Skills: " + [...player.skills].join(", "),
+        16,
+        64
+    );
+}
+
+
+// Main loop
+function loop(ms) {
+
+    const dt = lastTime
+        ? Math.min((ms - lastTime) / 1000, 0.05)
+        : 0;
+
+    lastTime = ms;
+
+    if (!runePaused) {
+        runeTime += dt;
+    }
+
+    if (!echoPaused) {
+        echoTime += dt;
+    }
+    if (!nullPaused) {
+        nullTime += dt;
+    }
+
+    drawRuneGallery();
+    drawEchoGallery();
+    drawNullPreview();
+
+    player.setInput({
+
+        left: held.ArrowLeft || held.KeyA,
+        right: held.ArrowRight || held.KeyD,
+
+        jumpPressed: jumpQueued,
+        attackPressed: attackQueued,
+        dashPressed: dashQueued
+    });
+
+    player.update(dt, {
+        groundY: 260,
+        minX: 25,
+        maxX: 875
+    });
+
+    jumpQueued = false;
+    attackQueued = false;
+    dashQueued = false;
+
+    drawPlayground();
+
+    requestAnimationFrame(loop);
+}
+
+
+// Keyboard controls
+window.addEventListener("keydown", (e) => {
+
+    held[e.code] = true;
+
+    if (
+        ["Space", "ArrowUp", "ArrowLeft", "ArrowRight"].includes(e.code)
+    ) {
+        e.preventDefault();
+    }
+
+    if (
+        e.code === "Space" ||
+        e.code === "ArrowUp" ||
+        e.code === "KeyW"
+    ) {
+        jumpQueued = true;
+    }
+
+    if (e.code === "KeyJ") {
+        attackQueued = true;
+    }
+
+    if (
+        e.code === "ShiftLeft" ||
+        e.code === "ShiftRight"
+    ) {
+        dashQueued = true;
+    }
+
+});
+
+window.addEventListener("keyup", (e) => {
+
+    held[e.code] = false;
+
+});
+
+
+// Left mouse click = attack
+playCanvas.addEventListener("mousedown", (e) => {
+
+    if (e.button === 0) {
+        attackQueued = true;
+    }
+
+});
+
+playCanvas.addEventListener("contextmenu", (e) => {
+    e.preventDefault();
+});
+
+
+// Buttons
+document.getElementById("runePause").onclick = () => {
+    runePaused = !runePaused;
+};
+
+document.getElementById("echoPause").onclick = () => {
+    echoPaused = !echoPaused;
+};
+
+document.getElementById("runeRestart").onclick = () => {
+    runeTime = 0;
+};
+
+document.getElementById("echoRestart").onclick = () => {
+    echoTime = 0;
+};
+
+document.getElementById("nullPause").onclick = () => {
+    nullPaused = !nullPaused;
+};
+
+document.getElementById("nullRestart").onclick = () => {
+    nullTime = 0;
+};
+
+
+// Unlock skills
+document.querySelectorAll("[data-skill]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        player.unlockSkill(
+            button.dataset.skill
+        );
+
+        document.getElementById("status").textContent =
+            "تم فتح المهارة: " + button.dataset.skill;
+    });
+
+});
+
+
+// Sword upgrade (1 → 6 ثم يعود إلى 1)
+document.getElementById("swordUp").onclick = () => {
+    player.upgradeSword(player.swordLevel >= 6 ? 1 : player.swordLevel + 1);
+};
+
+// Block (hold) / Parry (tap) — للمعاينة فقط، منطق اللعب غير موصول بعد
+const blockBtn = document.getElementById("blockBtn");
+blockBtn.onmousedown = () => player.animation.play("block", 60, { force: true, lock: true });
+const endBlock = () => { if (player.animation.state === "block") player.animation.play("idle", 0, { force: true }); };
+blockBtn.onmouseup = endBlock;
+blockBtn.onmouseleave = endBlock;
+document.getElementById("parryBtn").onclick = () => {
+    player.animation.play("parry", 0.45, { force: true, lock: true });
+};
+
+// Damage
+document.getElementById("damage").onclick = () => {
+
+    player.takeDamage(1);
+
+};
+
+
+// Fusion test
+document.getElementById("fusion").onclick = () => {
+
+    player.fuseCore({
+
+        skillId: null,
+
+        fusionLevel: player.fusionLevel + 1,
+
+        color: "#c78cff"
+
+    });
+
+    document.getElementById("status").textContent =
+        "بدأ اختبار Fusion";
+};
+
+
+requestAnimationFrame(loop);
+
+</script>
+
+</body>
+</html>

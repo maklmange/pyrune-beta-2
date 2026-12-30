@@ -1,0 +1,1598 @@
+{
+ "region1_start": {
+  "code": "R01",
+  "name": "غرفة الاستيقاظ",
+  "width": 760,
+  "height": 360,
+  "groundY": 300,
+  "seed": 3,
+  "spawns": {
+   "default": {
+    "x": 150
+   },
+   "right": {
+    "x": 680,
+    "face": -1
+   }
+  },
+  "exits": {
+   "right": {
+    "to": "cross",
+    "spawn": "left",
+    "need": "woke"
+   }
+  },
+  "solids": [
+   {
+    "x": 716,
+    "y": 170,
+    "w": 24,
+    "h": 130,
+    "unless": "woke",
+    "gate": true
+   }
+  ],
+  "lamps": [
+   {
+    "x": 150,
+    "y": 110
+   },
+   {
+    "x": 430,
+    "y": 90
+   },
+   {
+    "x": 650,
+    "y": 120
+   }
+  ],
+  "items": [
+   {
+    "id": "capsule",
+    "kind": "capsule",
+    "x": 110
+   },
+   {
+    "id": "wake",
+    "kind": "terminal",
+    "x": 400,
+    "label": "شغّل وحدة الصوت",
+    "done": "woke"
+   },
+   {
+    "id": "machine",
+    "kind": "machine",
+    "x": 580
+   }
+  ]
+ },
+ "cross": {
+  "code": "R02",
+  "name": "مفترق الطرق",
+  "width": 1280,
+  "height": 640,
+  "groundY": 580,
+  "seed": 11,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 1240,
+    "face": -1
+   },
+   "echo": {
+    "x": 360,
+    "y": 320
+   },
+   "vault": {
+    "x": 800,
+    "y": 320
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "region1_start",
+    "spawn": "right"
+   },
+   "right": {
+    "to": "power",
+    "spawn": "left"
+   }
+  },
+  "platforms": [
+   {
+    "x": 520,
+    "y": 450,
+    "w": 300
+   },
+   {
+    "x": 300,
+    "y": 320,
+    "w": 290
+   },
+   {
+    "x": 745,
+    "y": 320,
+    "w": 110
+   },
+   {
+    "x": 990,
+    "y": 400,
+    "w": 150
+   }
+  ],
+  "stairs": [
+   {
+    "x1": 300,
+    "y1": 580,
+    "x2": 522,
+    "y2": 450
+   }
+  ],
+  "ladders": [
+   {
+    "x": 560,
+    "y1": 320,
+    "y2": 450
+   }
+  ],
+  "lamps": [
+   {
+    "x": 150,
+    "y": 470
+   },
+   {
+    "x": 680,
+    "y": 360
+   },
+   {
+    "x": 420,
+    "y": 220
+   },
+   {
+    "x": 900,
+    "y": 480
+   },
+   {
+    "x": 1180,
+    "y": 470
+   }
+  ],
+  "items": [
+   {
+    "id": "sign",
+    "kind": "sign",
+    "x": 680,
+    "y": 450,
+    "label": "اقرأ لوحة الاتجاهات"
+   },
+   {
+    "id": "door_echo",
+    "kind": "door",
+    "x": 350,
+    "y": 320,
+    "label": "غرفة الكبسولات",
+    "to": "echo",
+    "spawn": "default"
+   },
+   {
+    "id": "door_vault",
+    "kind": "door",
+    "x": 825,
+    "y": 320,
+    "label": "تجويف مخفي",
+    "to": "vault",
+    "spawn": "default",
+    "secret": true
+   },
+   {
+    "id": "door_great",
+    "kind": "greatdoor",
+    "x": 900,
+    "label": "البوابة الكبرى"
+   },
+   {
+    "id": "high",
+    "kind": "record",
+    "x": 1080,
+    "y": 400,
+    "label": "سجل قديم"
+   }
+  ]
+ },
+ "power": {
+  "code": "R03",
+  "name": "محطة الطاقة الفرعية",
+  "width": 900,
+  "height": 360,
+  "groundY": 300,
+  "seed": 23,
+  "spawns": {
+   "default": {
+    "x": 60
+   },
+   "left": {
+    "x": 40
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "cross",
+    "spawn": "right"
+   }
+  },
+  "platforms": [
+   {
+    "x": 180,
+    "y": 200,
+    "w": 220
+   }
+  ],
+  "ladders": [
+   {
+    "x": 200,
+    "y1": 200,
+    "y2": 300
+   }
+  ],
+  "lamps": [
+   {
+    "x": 120,
+    "y": 90
+   },
+   {
+    "x": 470,
+    "y": 80
+   },
+   {
+    "x": 800,
+    "y": 100
+   }
+  ],
+  "items": [
+   {
+    "id": "comment_note",
+    "kind": "sign",
+    "x": 320,
+    "y": 200,
+    "label": "ملاحظة المهندس"
+   },
+   {
+    "id": "generator",
+    "kind": "generator",
+    "x": 660,
+    "label": "أصلح أوامر المولّد",
+    "done": "power_on",
+    "range": 60
+   }
+  ]
+ },
+ "echo": {
+  "code": "R04",
+  "name": "غرفة الكبسولات الصامتة",
+  "width": 760,
+  "height": 360,
+  "groundY": 300,
+  "seed": 41,
+  "spawns": {
+   "default": {
+    "x": 90
+   },
+   "right": {
+    "x": 710,
+    "face": -1
+   }
+  },
+  "lamps": [
+   {
+    "x": 250,
+    "y": 100
+   },
+   {
+    "x": 560,
+    "y": 90
+   }
+  ],
+  "items": [
+   {
+    "id": "back",
+    "kind": "door",
+    "x": 70,
+    "label": "العودة",
+    "to": "cross",
+    "spawn": "echo"
+   },
+   {
+    "id": "cap_a",
+    "kind": "capsule",
+    "x": 250
+   },
+   {
+    "id": "cap_b",
+    "kind": "capsule",
+    "x": 360
+   },
+   {
+    "id": "echo_meet",
+    "kind": "echopod",
+    "x": 500,
+    "label": "افحص الكبسولة المضيئة"
+   }
+  ],
+  "exits": {
+   "right": {
+    "to": "armory",
+    "spawn": "left",
+    "need": "echo_met"
+   }
+  },
+  "solids": [
+   {
+    "x": 724,
+    "y": 170,
+    "w": 24,
+    "h": 130,
+    "gate": true,
+    "unlessAll": [
+     "echo_met"
+    ]
+   }
+  ]
+ },
+ "vault": {
+  "code": "R02-S",
+  "name": "تجويف الصيانة",
+  "width": 640,
+  "height": 360,
+  "groundY": 300,
+  "seed": 57,
+  "spawns": {
+   "default": {
+    "x": 90
+   }
+  },
+  "lamps": [
+   {
+    "x": 330,
+    "y": 110
+   }
+  ],
+  "items": [
+   {
+    "id": "back",
+    "kind": "door",
+    "x": 70,
+    "label": "العودة",
+    "to": "cross",
+    "spawn": "vault"
+   },
+   {
+    "id": "core_box",
+    "kind": "terminal",
+    "x": 380,
+    "label": "صندوق الذاكرة",
+    "done": "vault_open"
+   }
+  ]
+ },
+ "armory": {
+  "code": "R05",
+  "name": "قاعة النصل",
+  "width": 900,
+  "height": 360,
+  "groundY": 300,
+  "seed": 61,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 860,
+    "face": -1
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "echo",
+    "spawn": "right"
+   },
+   "right": {
+    "to": "hall",
+    "spawn": "left",
+    "need": "has_sword"
+   }
+  },
+  "items": [
+   {
+    "id": "sword",
+    "kind": "sword",
+    "x": 430,
+    "label": "التقط السيف",
+    "gone": "has_sword"
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   }
+  ],
+  "enemies": [
+   {
+    "type": "wall",
+    "x": 780,
+    "y": 170,
+    "h": 130,
+    "key": "armory"
+   }
+  ],
+  "corruption": [
+   {
+    "x": 800,
+    "y": 120
+   }
+  ]
+ },
+ "hall": {
+  "code": "R06",
+  "name": "البهو المنسي",
+  "width": 1180,
+  "height": 360,
+  "groundY": 300,
+  "seed": 67,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 1140,
+    "face": -1
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "armory",
+    "spawn": "right"
+   },
+   "right": {
+    "to": "broken",
+    "spawn": "left"
+   }
+  },
+  "items": [
+   {
+    "id": "hall_note",
+    "kind": "sign",
+    "x": 180,
+    "label": "لوحة تالفة"
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   },
+   {
+    "x": 1060,
+    "y": 90
+   }
+  ],
+  "platforms": [
+   {
+    "x": 330,
+    "y": 215,
+    "w": 120
+   },
+   {
+    "x": 760,
+    "y": 215,
+    "w": 120
+   }
+  ],
+  "enemies": [
+   {
+    "type": "bot",
+    "x": 620,
+    "min": 500,
+    "max": 760
+   },
+   {
+    "type": "bot",
+    "x": 950,
+    "min": 860,
+    "max": 1060
+   }
+  ]
+ },
+ "broken": {
+  "code": "R07",
+  "name": "الممر المكسور",
+  "width": 1100,
+  "height": 360,
+  "groundY": 300,
+  "seed": 71,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 1060,
+    "face": -1
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "hall",
+    "spawn": "right"
+   },
+   "right": {
+    "to": "junction",
+    "spawn": "left"
+   }
+  },
+  "items": [],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   },
+   {
+    "x": 1060,
+    "y": 90
+   }
+  ],
+  "noGround": true,
+  "solids": [
+   {
+    "x": -40,
+    "y": 300,
+    "w": 300,
+    "h": 80
+   },
+   {
+    "x": 420,
+    "y": 300,
+    "w": 200,
+    "h": 80
+   },
+   {
+    "x": 790,
+    "y": 300,
+    "w": 350,
+    "h": 80
+   }
+  ],
+  "platforms": [
+   {
+    "x": 300,
+    "y": 245,
+    "w": 80
+   },
+   {
+    "x": 665,
+    "y": 235,
+    "w": 80
+   }
+  ],
+  "enemies": [
+   {
+    "type": "bot",
+    "x": 900,
+    "min": 850,
+    "max": 1020
+   }
+  ],
+  "corruption": [
+   {
+    "x": 520,
+    "y": 110
+   },
+   {
+    "x": 700,
+    "y": 160
+   }
+  ]
+ },
+ "junction": {
+  "code": "R08",
+  "name": "مفترق الصيانة",
+  "width": 1100,
+  "height": 640,
+  "groundY": 580,
+  "seed": 73,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 1060,
+    "face": -1
+   },
+   "workshop": {
+    "x": 200,
+    "y": 320
+   },
+   "archive": {
+    "x": 920,
+    "y": 450
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "broken",
+    "spawn": "right"
+   },
+   "right": {
+    "to": "assembly",
+    "spawn": "left"
+   }
+  },
+  "items": [
+   {
+    "id": "door_workshop",
+    "kind": "door",
+    "x": 170,
+    "label": "ورشة الإصلاح",
+    "to": "workshop",
+    "spawn": "default",
+    "y": 320
+   },
+   {
+    "id": "door_archive",
+    "kind": "door",
+    "x": 880,
+    "label": "أرشيف السجلات",
+    "to": "archive",
+    "spawn": "default",
+    "y": 450
+   },
+   {
+    "id": "junction_note",
+    "kind": "sign",
+    "x": 620,
+    "label": "اقرأ لوحة الاتجاهات",
+    "y": 450
+   }
+  ],
+  "lamps": [
+   {
+    "x": 200,
+    "y": 220
+   },
+   {
+    "x": 600,
+    "y": 340
+   },
+   {
+    "x": 930,
+    "y": 340
+   },
+   {
+    "x": 750,
+    "y": 480
+   }
+  ],
+  "platforms": [
+   {
+    "x": 440,
+    "y": 450,
+    "w": 240
+   },
+   {
+    "x": 120,
+    "y": 320,
+    "w": 340
+   },
+   {
+    "x": 820,
+    "y": 450,
+    "w": 220
+   }
+  ],
+  "stairs": [
+   {
+    "x1": 220,
+    "y1": 580,
+    "x2": 442,
+    "y2": 450
+   }
+  ],
+  "ladders": [
+   {
+    "x": 450,
+    "y1": 320,
+    "y2": 450
+   },
+   {
+    "x": 980,
+    "y1": 450,
+    "y2": 580
+   }
+  ]
+ },
+ "workshop": {
+  "code": "R09",
+  "name": "ورشة الإصلاح",
+  "width": 960,
+  "height": 360,
+  "groundY": 300,
+  "seed": 79,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 920,
+    "face": -1
+   }
+  },
+  "exits": {
+   "right": {
+    "to": "tools",
+    "spawn": "left"
+   }
+  },
+  "items": [
+   {
+    "id": "back",
+    "kind": "door",
+    "x": 60,
+    "label": "العودة",
+    "to": "junction",
+    "spawn": "workshop"
+   },
+   {
+    "id": "bench_ws",
+    "kind": "terminal",
+    "x": 600,
+    "label": "أصلح ذراع الورشة",
+    "done": "seal_a",
+    "task": "workshop",
+    "toast": "اشتعل الختم الأول"
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   }
+  ],
+  "platforms": [
+   {
+    "x": 250,
+    "y": 220,
+    "w": 160
+   }
+  ],
+  "enemies": [
+   {
+    "type": "bot",
+    "x": 380,
+    "min": 240,
+    "max": 500
+   }
+  ]
+ },
+ "tools": {
+  "code": "R10",
+  "name": "مخزن الأدوات",
+  "width": 860,
+  "height": 360,
+  "groundY": 300,
+  "seed": 83,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 820,
+    "face": -1
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "workshop",
+    "spawn": "right"
+   }
+  },
+  "items": [
+   {
+    "id": "door_logs",
+    "kind": "door",
+    "x": 790,
+    "label": "ممر خلف الجدار",
+    "to": "logs",
+    "spawn": "default",
+    "secret": true
+   },
+   {
+    "id": "tool_note",
+    "kind": "sign",
+    "x": 300,
+    "label": "سجل الصيانة"
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   }
+  ],
+  "platforms": [
+   {
+    "x": 420,
+    "y": 220,
+    "w": 140
+   }
+  ],
+  "enemies": [
+   {
+    "type": "wall",
+    "x": 720,
+    "y": 170,
+    "h": 130,
+    "key": "tools"
+   },
+   {
+    "type": "bot",
+    "x": 500,
+    "min": 380,
+    "max": 640
+   }
+  ]
+ },
+ "logs": {
+  "code": "R10-S",
+  "name": "سجل المهندسين",
+  "width": 640,
+  "height": 360,
+  "groundY": 300,
+  "seed": 89,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 600,
+    "face": -1
+   }
+  },
+  "exits": {},
+  "items": [
+   {
+    "id": "back",
+    "kind": "door",
+    "x": 60,
+    "label": "العودة",
+    "to": "tools",
+    "spawn": "default"
+   },
+   {
+    "id": "shield_logs",
+    "kind": "record",
+    "x": 360,
+    "label": "نواة مخبأة"
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   }
+  ]
+ },
+ "archive": {
+  "code": "R11",
+  "name": "أرشيف السجلات",
+  "width": 900,
+  "height": 360,
+  "groundY": 300,
+  "seed": 97,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 860,
+    "face": -1
+   }
+  },
+  "exits": {},
+  "items": [
+   {
+    "id": "back",
+    "kind": "door",
+    "x": 60,
+    "label": "العودة",
+    "to": "junction",
+    "spawn": "archive"
+   },
+   {
+    "id": "door_lab",
+    "kind": "door",
+    "x": 830,
+    "label": "مختبر المتغيرات",
+    "to": "lab",
+    "spawn": "default",
+    "need": "archive_ok"
+   },
+   {
+    "id": "arch_note",
+    "kind": "sign",
+    "x": 260,
+    "label": "سجل الأسماء"
+   },
+   {
+    "id": "arch_term",
+    "kind": "terminal",
+    "x": 520,
+    "label": "أعد تسمية السجل",
+    "done": "archive_ok",
+    "task": "archive",
+    "toast": "انفتح قفل المختبر"
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   }
+  ],
+  "platforms": [
+   {
+    "x": 360,
+    "y": 215,
+    "w": 100
+   },
+   {
+    "x": 650,
+    "y": 215,
+    "w": 100
+   }
+  ]
+ },
+ "lab": {
+  "code": "R12",
+  "name": "مختبر المتغيرات",
+  "width": 900,
+  "height": 360,
+  "groundY": 300,
+  "seed": 101,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 860,
+    "face": -1
+   }
+  },
+  "exits": {},
+  "items": [
+   {
+    "id": "back",
+    "kind": "door",
+    "x": 60,
+    "label": "العودة",
+    "to": "archive",
+    "spawn": "default"
+   },
+   {
+    "id": "lab_term",
+    "kind": "terminal",
+    "x": 640,
+    "label": "شحن الختم الثاني",
+    "done": "seal_b",
+    "task": "lab",
+    "toast": "اشتعل الختم الثاني"
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   }
+  ],
+  "enemies": [
+   {
+    "type": "turret",
+    "x": 830,
+    "face": -1
+   }
+  ],
+  "corruption": [
+   {
+    "x": 300,
+    "y": 100
+   }
+  ]
+ },
+ "assembly": {
+  "code": "R13",
+  "name": "خط التجميع",
+  "width": 1300,
+  "height": 360,
+  "groundY": 300,
+  "seed": 103,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 1260,
+    "face": -1
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "junction",
+    "spawn": "right"
+   },
+   "right": {
+    "to": "cooling",
+    "spawn": "left"
+   }
+  },
+  "items": [],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   },
+   {
+    "x": 1060,
+    "y": 90
+   }
+  ],
+  "platforms": [
+   {
+    "x": 300,
+    "y": 215,
+    "w": 120
+   },
+   {
+    "x": 620,
+    "y": 215,
+    "w": 120
+   },
+   {
+    "x": 940,
+    "y": 215,
+    "w": 120
+   }
+  ],
+  "enemies": [
+   {
+    "type": "turret",
+    "x": 520,
+    "face": -1
+   },
+   {
+    "type": "bot",
+    "x": 760,
+    "min": 660,
+    "max": 860
+   },
+   {
+    "type": "turret",
+    "x": 1220,
+    "face": -1
+   }
+  ]
+ },
+ "cooling": {
+  "code": "R14",
+  "name": "غرفة التبريد",
+  "width": 900,
+  "height": 640,
+  "groundY": 580,
+  "seed": 107,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40,
+    "y": 580
+   },
+   "right": {
+    "x": 860,
+    "y": 320,
+    "face": -1
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "assembly",
+    "spawn": "right"
+   }
+  },
+  "items": [
+   {
+    "id": "to_tr",
+    "kind": "door",
+    "x": 850,
+    "label": "قاعة المحولات",
+    "to": "transformer",
+    "spawn": "default",
+    "y": 320
+   },
+   {
+    "id": "cool_note",
+    "kind": "sign",
+    "x": 330,
+    "label": "لوحة التبريد",
+    "y": 450
+   }
+  ],
+  "lamps": [
+   {
+    "x": 150,
+    "y": 340
+   },
+   {
+    "x": 520,
+    "y": 210
+   },
+   {
+    "x": 760,
+    "y": 460
+   }
+  ],
+  "platforms": [
+   {
+    "x": 200,
+    "y": 450,
+    "w": 260
+   },
+   {
+    "x": 430,
+    "y": 320,
+    "w": 500
+   }
+  ],
+  "ladders": [
+   {
+    "x": 220,
+    "y1": 450,
+    "y2": 580
+   },
+   {
+    "x": 440,
+    "y1": 320,
+    "y2": 450
+   }
+  ],
+  "enemies": [
+   {
+    "type": "bot",
+    "x": 650,
+    "min": 540,
+    "max": 760
+   }
+  ]
+ },
+ "transformer": {
+  "code": "R15",
+  "name": "قاعة المحولات",
+  "width": 960,
+  "height": 360,
+  "groundY": 300,
+  "seed": 109,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 880,
+    "face": -1
+   }
+  },
+  "exits": {
+   "right": {
+    "to": "cables",
+    "spawn": "left",
+    "need": "transformer_on"
+   }
+  },
+  "items": [
+   {
+    "id": "back",
+    "kind": "door",
+    "x": 60,
+    "label": "العودة",
+    "to": "cooling",
+    "spawn": "right"
+   },
+   {
+    "id": "tr_term",
+    "kind": "generator",
+    "x": 540,
+    "label": "رتّب أوامر المحول",
+    "done": "transformer_on",
+    "task": "transformer",
+    "toast": "انفتحت البوابة",
+    "range": 60
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   }
+  ],
+  "solids": [
+   {
+    "x": 904,
+    "y": 170,
+    "w": 24,
+    "h": 130,
+    "gate": true,
+    "unlessAll": [
+     "transformer_on"
+    ]
+   }
+  ],
+  "corruption": [
+   {
+    "x": 700,
+    "y": 90
+   }
+  ]
+ },
+ "cables": {
+  "code": "R16",
+  "name": "شبكة الأسلاك",
+  "width": 1200,
+  "height": 360,
+  "groundY": 300,
+  "seed": 113,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 1160,
+    "face": -1
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "transformer",
+    "spawn": "right"
+   },
+   "right": {
+    "to": "security",
+    "spawn": "left"
+   }
+  },
+  "items": [],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   },
+   {
+    "x": 1060,
+    "y": 90
+   }
+  ],
+  "noGround": true,
+  "solids": [
+   {
+    "x": -40,
+    "y": 300,
+    "w": 280,
+    "h": 80
+   },
+   {
+    "x": 400,
+    "y": 300,
+    "w": 250,
+    "h": 80
+   },
+   {
+    "x": 830,
+    "y": 300,
+    "w": 410,
+    "h": 80
+   }
+  ],
+  "platforms": [
+   {
+    "x": 280,
+    "y": 240,
+    "w": 80
+   },
+   {
+    "x": 700,
+    "y": 230,
+    "w": 80
+   }
+  ],
+  "enemies": [
+   {
+    "type": "bot",
+    "x": 520,
+    "min": 440,
+    "max": 610
+   },
+   {
+    "type": "bot",
+    "x": 960,
+    "min": 890,
+    "max": 1060
+   },
+   {
+    "type": "turret",
+    "x": 1130,
+    "face": -1
+   }
+  ],
+  "corruption": [
+   {
+    "x": 330,
+    "y": 100
+   },
+   {
+    "x": 760,
+    "y": 140
+   }
+  ]
+ },
+ "security": {
+  "code": "R17",
+  "name": "نقطة التفتيش",
+  "width": 960,
+  "height": 360,
+  "groundY": 300,
+  "seed": 127,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 920,
+    "face": -1
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "cables",
+    "spawn": "right"
+   },
+   "right": {
+    "to": "threshold",
+    "spawn": "left",
+    "need": "checkpoint"
+   }
+  },
+  "items": [
+   {
+    "id": "check_term",
+    "kind": "terminal",
+    "x": 620,
+    "label": "ماسح الأختام",
+    "done": "checkpoint",
+    "task": "security",
+    "toast": "عبرت نقطة التفتيش",
+    "range": 50
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   }
+  ],
+  "solids": [
+   {
+    "x": 904,
+    "y": 170,
+    "w": 24,
+    "h": 130,
+    "gate": true,
+    "unlessAll": [
+     "checkpoint"
+    ]
+   }
+  ],
+  "enemies": [
+   {
+    "type": "bot",
+    "x": 300,
+    "min": 220,
+    "max": 420
+   }
+  ]
+ },
+ "threshold": {
+  "code": "R18",
+  "name": "عتبة المحطة",
+  "width": 900,
+  "height": 360,
+  "groundY": 300,
+  "seed": 131,
+  "spawns": {
+   "default": {
+    "x": 80
+   },
+   "left": {
+    "x": 40
+   },
+   "right": {
+    "x": 860,
+    "face": -1
+   }
+  },
+  "exits": {
+   "left": {
+    "to": "security",
+    "spawn": "right"
+   }
+  },
+  "items": [
+   {
+    "id": "rest_note",
+    "kind": "sign",
+    "x": 250,
+    "label": "نقش على الجدار"
+   },
+   {
+    "id": "final_door",
+    "kind": "greatdoor",
+    "x": 680,
+    "label": "بوابة الخروج"
+   }
+  ],
+  "lamps": [
+   {
+    "x": 160,
+    "y": 90
+   },
+   {
+    "x": 460,
+    "y": 90
+   },
+   {
+    "x": 760,
+    "y": 90
+   }
+  ]
+ }
+}
